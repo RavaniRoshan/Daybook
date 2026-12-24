@@ -380,14 +380,14 @@ export default function App() {
     <div className="min-h-screen flex flex-col bg-white text-[#171717] dark:bg-[#121211] dark:text-[#F4F3F0]">
       {/* Top Bar Contract: 3 zones separated by gap-8 */}
       <header className="border-b border-[#EFEEEB] dark:border-stone-800 sticky top-0 z-30 bg-white/95 dark:bg-[#121211]/95 backdrop-blur-sm">
-        <div className="max-w-5xl mx-auto px-6 h-20 flex items-center justify-between gap-8">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 h-14 sm:h-20 flex items-center justify-between gap-4 sm:gap-8">
           <button
             type="button"
             onClick={() => {
               setActiveTab('queue');
               setSelectedWriterId('all');
             }}
-            className="inline-flex items-center gap-2.5 text-lg font-semibold tracking-tight text-[#171717] dark:text-white whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-2.5 text-base sm:text-lg font-semibold tracking-tight text-[#171717] dark:text-white whitespace-nowrap shrink-0 cursor-pointer"
           >
             <DaybookLogoMark className="w-6 h-6" />
             <span>Daybook</span>
@@ -395,7 +395,7 @@ export default function App() {
 
           <nav
             aria-label="Workspace"
-            className="hidden sm:flex items-center gap-7 text-[15px] font-medium"
+            className="hidden sm:flex items-center gap-6 md:gap-7 text-[15px] font-medium"
           >
             {(
               [
@@ -425,7 +425,7 @@ export default function App() {
               type="button"
               onClick={() => token && syncFeed(token, writers)}
               disabled={isLoadingFeed}
-              className="folio-btn inline-flex items-center gap-2 h-9 px-4 text-xs font-medium bg-[#171717] text-white dark:bg-white dark:text-[#171717] rounded-full whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-60"
+              className="folio-btn inline-flex items-center gap-2 h-9 px-3.5 sm:px-4 text-xs font-medium bg-[#171717] text-white dark:bg-white dark:text-[#171717] rounded-full whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-60"
             >
               <RefreshCw
                 className={`w-3.5 h-3.5 ${isLoadingFeed ? 'animate-spin' : ''}`}
@@ -439,7 +439,7 @@ export default function App() {
         {/* Mobile navigation strip */}
         <nav
           aria-label="Mobile workspace"
-          className="sm:hidden flex items-center gap-5 px-6 py-2.5 border-t border-[#EFEEEB] dark:border-stone-800 overflow-x-auto text-xs font-medium"
+          className="sm:hidden flex items-center gap-5 px-4 py-2 border-t border-[#EFEEEB] dark:border-stone-800 overflow-x-auto text-xs font-medium"
         >
           {(
             [

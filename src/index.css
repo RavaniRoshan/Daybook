@@ -273,6 +273,13 @@
 .folio-prose pre {
   padding: 1em 1.25em;
   overflow-x: auto;
+  max-width: 100%;
   background: rgba(132, 130, 129, 0.08);
   margin: 1.5em 0;
+}
+
+.folio-prose table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
 }

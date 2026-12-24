@@ -9,6 +9,7 @@ import {
   Filter,
   Lock,
   Mail,
+  Menu,
   Plus,
   ShieldCheck,
   Sparkles,
@@ -100,6 +101,7 @@ export const SignedOutLanding: React.FC<SignedOutLandingProps> = ({
   const [cleanerView, setCleanerView] = useState<'clean' | 'raw'>('clean');
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
   const [showTopNotice, setShowTopNotice] = useState<boolean>(true);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
 
   const activeStep =
     WORKFLOW_STEPS.find((s) => s.id === activeStepId) || WORKFLOW_STEPS[0];
@@ -114,24 +116,24 @@ export const SignedOutLanding: React.FC<SignedOutLandingProps> = ({
     <div className="min-h-screen bg-[#121211] text-[#F4F3F0] overflow-x-hidden">
       {/* Optional Slim Top Editorial Announcement Strip */}
       {showTopNotice && (
-        <div className="bg-[#D48430] text-[#121211] text-xs font-medium px-6 h-9 flex items-center justify-center relative">
-          <p className="truncate pr-8 text-center">
+        <div className="bg-[#D48430] text-[#121211] text-[11px] sm:text-xs font-medium px-10 py-2 min-h-9 flex items-center justify-center relative">
+          <p className="text-center leading-snug text-balance">
             Curated Gmail reader — Brain Food, James Clear, and COBLY in one calm queue
           </p>
           <button
             type="button"
             onClick={() => setShowTopNotice(false)}
             aria-label="Dismiss announcement"
-            className="absolute right-4 p-1 rounded hover:bg-black/10 transition-colors cursor-pointer"
+            className="absolute right-2 sm:right-4 p-1.5 rounded hover:bg-black/10 transition-colors cursor-pointer"
           >
             <X className="w-3.5 h-3.5" />
           </button>
         </div>
       )}
 
-      {/* Top Bar Contract: 3 zones separated by gap-8, clean border, sharp rectangular primary button */}
+      {/* Top Bar Contract: 3 zones separated by gap-4/lg:gap-8, clean border, sharp rectangular primary button */}
       <header className="border-b border-stone-800/80 relative z-20 bg-[#121211]">
-        <div className="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between gap-8">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 md:h-20 flex items-center justify-between gap-4 lg:gap-8">
           <a
             href="#top"
             className="inline-flex items-center gap-2.5 text-lg font-semibold tracking-tight text-white whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3784F4]"
@@ -142,7 +144,7 @@ export const SignedOutLanding: React.FC<SignedOutLandingProps> = ({
 
           <nav
             aria-label="Primary"
-            className="hidden md:flex items-center gap-8 text-[14px] font-medium text-stone-300"
+            className="hidden md:flex items-center gap-5 lg:gap-8 text-[14px] font-medium text-stone-300"
           >
             <a
               href="#workflow"
@@ -176,37 +178,71 @@ export const SignedOutLanding: React.FC<SignedOutLandingProps> = ({
             </a>
           </nav>
 
-          <div className="shrink-0">
+          <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
               onClick={onSignIn}
               disabled={isSigningIn}
-              className="folio-btn h-10 px-5 rounded-[2px] bg-[#F4F3F0] text-[#121211] hover:bg-white text-sm font-medium whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-60"
+              className="folio-btn h-9 sm:h-10 px-3.5 sm:px-5 rounded-[2px] bg-[#F4F3F0] text-[#121211] hover:bg-white text-xs sm:text-sm font-medium whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-60"
             >
               {isSigningIn ? 'Connecting…' : 'Connect Gmail'}
             </button>
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              aria-expanded={mobileMenuOpen}
+              aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              className="md:hidden p-2 rounded text-stone-300 hover:text-white hover:bg-stone-800/70 transition-colors cursor-pointer"
+            >
+              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
           </div>
         </div>
+
+        {/* Mobile Navigation Panel */}
+        {mobileMenuOpen && (
+          <nav
+            aria-label="Mobile navigation"
+            className="md:hidden border-t border-stone-800/80 bg-[#151412] px-4 py-3 grid grid-cols-2 gap-1 text-sm font-medium text-stone-300"
+          >
+            {[
+              { href: '#workflow', label: 'Workflow' },
+              { href: '#editions', label: 'Editions' },
+              { href: '#writers', label: 'Writers' },
+              { href: '#privacy', label: 'Privacy' },
+              { href: '#faqs', label: 'FAQs' },
+            ].map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                onClick={() => setMobileMenuOpen(false)}
+                className="px-3 py-2.5 rounded-lg hover:bg-stone-800/60 hover:text-white transition-colors"
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
+        )}
       </header>
 
       <main id="top">
         {/* Section 1: Subtle Dark Editorial Hero (Flat, Glow-Free Canvas) */}
-        <section className="relative pt-14 pb-24 lg:pt-20 lg:pb-32 overflow-hidden bg-[#121211]">
+        <section className="relative pt-10 pb-16 sm:pt-14 sm:pb-24 lg:pt-20 lg:pb-32 overflow-hidden bg-[#121211]">
           <div
             aria-hidden="true"
-            className="hidden lg:block pointer-events-none absolute -left-16 xl:-left-4 top-2 w-[320px] xl:w-[370px]"
+            className="hidden lg:block pointer-events-none absolute lg:-left-24 xl:-left-6 2xl:left-4 top-6 xl:top-2 lg:w-[270px] xl:w-[345px]"
           >
             <HeroEditorialLeftArtwork />
           </div>
           <div
             aria-hidden="true"
-            className="hidden lg:block pointer-events-none absolute -right-16 xl:-right-4 top-2 w-[320px] xl:w-[370px]"
+            className="hidden lg:block pointer-events-none absolute lg:-right-24 xl:-right-6 2xl:right-4 top-6 xl:top-2 lg:w-[270px] xl:w-[345px]"
           >
             <HeroEditorialRightArtwork />
           </div>
 
-          <div className="max-w-2xl mx-auto px-6 text-center relative z-10">
-            <h1 className="text-[2.75rem] sm:text-[3.75rem] lg:text-[4.2rem] font-semibold leading-[1.08] tracking-[-0.03em] text-white text-balance">
+          <div className="max-w-xl xl:max-w-2xl mx-auto px-5 sm:px-6 text-center relative z-10">
+            <h1 className="text-[2.25rem] sm:text-[3.35rem] lg:text-[3.8rem] xl:text-[4.2rem] font-semibold leading-[1.08] tracking-[-0.03em] text-white text-balance">
               <span className="folio-word-in" style={{ animationDelay: '0ms' }}>
                 Your
               </span>{' '}
@@ -221,12 +257,12 @@ export const SignedOutLanding: React.FC<SignedOutLandingProps> = ({
               </span>
             </h1>
 
-            <p className="mt-5 text-[16px] sm:text-[17px] leading-[1.6] font-medium text-stone-300 max-w-xl mx-auto text-balance">
+            <p className="mt-5 text-[15px] sm:text-[17px] leading-[1.6] font-medium text-stone-300 max-w-xl mx-auto text-balance">
               Connect Gmail with read-only access to gather Brain Food, James Clear, COBLY, and
               other readable writers—free of inbox noise.
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
+            <div className="mt-7 sm:mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-3.5">
               <GoogleSignInButton
                 onClick={onSignIn}
                 isLoading={isSigningIn}
@@ -248,19 +284,32 @@ export const SignedOutLanding: React.FC<SignedOutLandingProps> = ({
                 {notice}
               </div>
             )}
+
+            {/* Compact Editorial Art Pair for Mobile & Tablet Viewports */}
+            <div
+              aria-hidden="true"
+              className="lg:hidden mt-10 grid grid-cols-2 gap-3 max-w-md mx-auto items-center"
+            >
+              <div className="max-w-[190px] mx-auto w-full">
+                <HeroEditorialLeftArtwork />
+              </div>
+              <div className="max-w-[190px] mx-auto w-full">
+                <HeroEditorialRightArtwork />
+              </div>
+            </div>
           </div>
         </section>
 
         {/* Section 2: Interactive Bento Grid Tailored to Dark Newsletter Reading */}
-        <section id="workflow" className="max-w-5xl mx-auto px-6 py-16 lg:py-24">
-          <h2 className="text-3xl sm:text-4xl font-semibold tracking-[-0.025em] text-center text-white text-balance mb-12">
+        <section id="workflow" className="max-w-5xl mx-auto px-5 sm:px-6 py-14 sm:py-16 lg:py-24">
+          <h2 className="text-[1.75rem] sm:text-4xl font-semibold tracking-[-0.025em] text-center text-white text-balance mb-9 sm:mb-12">
             Built for long-form reading, not inbox triage.
           </h2>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {/* Left Tall Card: Interactive Workflow Stepper */}
-            <div className="md:row-span-2 rounded-[28px] bg-[#1A1917] border border-stone-800/80 p-6 flex flex-col justify-between">
-              <div className="rounded-[22px] bg-[#111110] border border-stone-800/80 text-white p-4 space-y-1.5">
+            <div className="md:col-span-2 lg:col-span-1 lg:row-span-2 rounded-[28px] bg-[#1A1917] border border-stone-800/80 p-5 sm:p-6 flex flex-col justify-between">
+              <div className="rounded-[22px] bg-[#111110] border border-stone-800/80 text-white p-3.5 sm:p-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-1 gap-1.5">
                 {WORKFLOW_STEPS.map((item) => {
                   const Icon = item.icon;
                   const isActive = activeStepId === item.id;
@@ -289,7 +338,7 @@ export const SignedOutLanding: React.FC<SignedOutLandingProps> = ({
                 })}
               </div>
 
-              <div className="pt-6 px-1">
+              <div className="pt-5 sm:pt-6 px-1">
                 <p className="text-xs font-medium text-[#5B9BFF] mb-1">
                   {activeStep.previewTitle}
                 </p>
@@ -334,11 +383,13 @@ export const SignedOutLanding: React.FC<SignedOutLandingProps> = ({
             </div>
 
             {/* Top Right Card: Interactive Raw vs Clean Email Cleaner */}
-            <div className="rounded-[28px] bg-[#1A1917] border border-stone-800/80 p-6 flex flex-col justify-between min-h-[250px]">
+            <div className="rounded-[28px] bg-[#1A1917] border border-stone-800/80 p-5 sm:p-6 flex flex-col justify-between min-h-[250px]">
               <div>
-                <div className="flex items-center justify-between mb-3">
-                  <span className="text-xs font-medium text-stone-400">HTML Sanitizer</span>
-                  <div className="inline-flex p-0.5 rounded-full bg-[#262420] text-[11px] font-medium">
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <span className="text-xs font-medium text-stone-400 whitespace-nowrap">
+                    HTML Sanitizer
+                  </span>
+                  <div className="inline-flex p-0.5 rounded-full bg-[#262420] text-[11px] font-medium shrink-0">
                     <button
                       type="button"
                       onClick={() => setCleanerView('clean')}
@@ -364,7 +415,7 @@ export const SignedOutLanding: React.FC<SignedOutLandingProps> = ({
                   </div>
                 </div>
 
-                <div className="rounded-2xl bg-[#121211] p-4 border border-stone-800 text-xs">
+                <div className="rounded-2xl bg-[#121211] p-4 border border-stone-800 text-xs overflow-x-auto">
                   {cleanerView === 'clean' ? (
                     <div className="space-y-1.5">
                       <p className="font-serif text-sm font-semibold text-white">
@@ -393,9 +444,9 @@ export const SignedOutLanding: React.FC<SignedOutLandingProps> = ({
             </div>
 
             {/* Bottom Middle Card: Interactive Dark Typography Scale Switcher */}
-            <div className="rounded-[28px] bg-[#1A1917] border border-stone-800/80 p-6 flex flex-col justify-between min-h-[250px]">
+            <div className="rounded-[28px] bg-[#1A1917] border border-stone-800/80 p-5 sm:p-6 flex flex-col justify-between min-h-[250px]">
               <div>
-                <div className="flex items-center justify-between gap-2 mb-3">
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                   <span className="text-xs font-medium text-stone-400 whitespace-nowrap">
                     Text Size
                   </span>
@@ -485,32 +536,32 @@ export const SignedOutLanding: React.FC<SignedOutLandingProps> = ({
           id="editions"
           className="border-t border-stone-800 bg-[#161513]"
         >
-          <div className="max-w-5xl mx-auto px-6 py-20">
-            <div className="max-w-xl mb-12">
-              <h2 className="text-3xl sm:text-4xl font-semibold tracking-[-0.025em] leading-[1.14] text-white text-balance">
+          <div className="max-w-5xl mx-auto px-5 sm:px-6 py-16 sm:py-20">
+            <div className="max-w-xl mb-10 sm:mb-12">
+              <h2 className="text-[1.75rem] sm:text-4xl font-semibold tracking-[-0.025em] leading-[1.14] text-white text-balance">
                 Follow, discover, read.
                 <br />
                 Calm focus, night or day.
               </h2>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {/* UI Preview 1: Reading Queue */}
               <div>
-                <div className="rounded-[28px] bg-[#1C1B19] border border-stone-800 p-5 h-72 flex flex-col justify-between overflow-hidden">
+                <div className="rounded-[28px] bg-[#1C1B19] border border-stone-800 p-5 min-h-[18rem] flex flex-col justify-between gap-3">
                   <div className="flex items-center justify-between text-xs text-stone-400">
                     <span className="font-semibold text-white">Reading Queue</span>
                     <span className="tabular-nums">3 unread</span>
                   </div>
                   <div className="rounded-2xl bg-[#121211] border border-stone-800 text-white p-4 space-y-2.5">
                     <div className="flex items-center justify-between gap-2 text-[11px] text-stone-400">
-                      <span className="inline-flex items-center gap-2">
-                        <span className="w-4 h-4 rounded-full bg-[#FF4D4F] text-white text-[9px] font-bold inline-flex items-center justify-center">
+                      <span className="inline-flex items-center gap-2 min-w-0">
+                        <span className="w-4 h-4 rounded-full bg-[#FF4D4F] text-white text-[9px] font-bold inline-flex items-center justify-center shrink-0">
                           B
                         </span>
-                        <span>Brain Food</span>
+                        <span className="truncate">Brain Food</span>
                       </span>
-                      <span className="inline-flex items-center gap-1 tabular-nums">
+                      <span className="inline-flex items-center gap-1 tabular-nums shrink-0">
                         <Clock className="w-3 h-3" aria-hidden="true" />
                         ~6 min read
                       </span>
@@ -537,7 +588,7 @@ export const SignedOutLanding: React.FC<SignedOutLandingProps> = ({
 
               {/* UI Preview 2: Inbox Discovery */}
               <div>
-                <div className="rounded-[28px] bg-[#1C1B19] border border-stone-800 p-5 h-72 flex flex-col justify-between overflow-hidden">
+                <div className="rounded-[28px] bg-[#1C1B19] border border-stone-800 p-5 min-h-[18rem] flex flex-col justify-between gap-3">
                   <div className="flex items-center justify-between text-xs text-stone-400">
                     <span className="font-semibold text-white">Spotted in Gmail</span>
                     <span className="text-[#17C964] font-medium">Readable only</span>
@@ -550,7 +601,7 @@ export const SignedOutLanding: React.FC<SignedOutLandingProps> = ({
                     ].map((item) => (
                       <div
                         key={item.name}
-                        className="rounded-xl bg-[#141311] border border-stone-800/80 px-3.5 py-2.5 flex items-center justify-between text-xs"
+                        className="rounded-xl bg-[#141311] border border-stone-800/80 px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs"
                       >
                         <div className="flex items-center gap-2.5 min-w-0">
                           <span
@@ -583,8 +634,8 @@ export const SignedOutLanding: React.FC<SignedOutLandingProps> = ({
               </div>
 
               {/* UI Preview 3: Distraction-Free Dark Reader */}
-              <div>
-                <div className="rounded-[28px] bg-[#1C1B19] border border-stone-800 p-5 h-72 flex flex-col justify-between overflow-hidden">
+              <div className="md:col-span-2 lg:col-span-1">
+                <div className="rounded-[28px] bg-[#1C1B19] border border-stone-800 p-5 min-h-[18rem] flex flex-col justify-between gap-3">
                   <div className="w-full h-1 rounded-full bg-stone-800 overflow-hidden">
                     <div className="w-2/3 h-full bg-[#3784F4]" />
                   </div>
@@ -618,7 +669,7 @@ export const SignedOutLanding: React.FC<SignedOutLandingProps> = ({
         {/* Section 4: Privacy & Read-Only Protection Split */}
         <section
           id="privacy"
-          className="border-t border-stone-800 max-w-5xl mx-auto px-6 py-20 lg:py-24"
+          className="border-t border-stone-800 max-w-5xl mx-auto px-5 sm:px-6 py-14 sm:py-20 lg:py-24"
         >
           <div className="grid grid-cols-1 md:grid-cols-12 gap-10 items-center">
             <div className="md:col-span-5">
@@ -657,24 +708,24 @@ export const SignedOutLanding: React.FC<SignedOutLandingProps> = ({
         </section>
 
         {/* Section 5: Curated Writers Spotlight */}
-        <section id="writers" className="border-t border-stone-800 max-w-5xl mx-auto px-6 py-20">
-          <h2 className="text-3xl sm:text-4xl font-semibold tracking-[-0.025em] text-white mb-10">
+        <section id="writers" className="border-t border-stone-800 max-w-5xl mx-auto px-5 sm:px-6 py-14 sm:py-20">
+          <h2 className="text-[1.75rem] sm:text-4xl font-semibold tracking-[-0.025em] text-white mb-8 sm:mb-10">
             Ready for the writers you already read
           </h2>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
-            <div className="rounded-[26px] bg-[#1A1917] border border-stone-800/80 p-7">
-              <div className="rounded-2xl bg-[#121211] p-4 border border-stone-800 flex items-center justify-between mb-6">
-                <div className="flex items-center gap-3">
-                  <span className="w-10 h-10 rounded-full bg-[#FF4D4F] text-white text-xs font-semibold flex items-center justify-center">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-7">
+            <div className="rounded-[26px] bg-[#1A1917] border border-stone-800/80 p-5 sm:p-7">
+              <div className="rounded-2xl bg-[#121211] p-4 border border-stone-800 flex flex-wrap items-center justify-between gap-3 mb-6">
+                <div className="flex items-center gap-3 min-w-0">
+                  <span className="w-10 h-10 rounded-full bg-[#FF4D4F] text-white text-xs font-semibold flex items-center justify-center shrink-0">
                     BF
                   </span>
-                  <div>
-                    <p className="text-sm font-semibold text-white">Brain Food</p>
-                    <p className="text-xs text-stone-400">Farnam Street · Sunday Edition</p>
+                  <div className="min-w-0">
+                    <p className="text-sm font-semibold text-white truncate">Brain Food</p>
+                    <p className="text-xs text-stone-400 truncate">Farnam Street · Sunday Edition</p>
                   </div>
                 </div>
-                <span className="text-xs font-medium text-[#17C964]">Following</span>
+                <span className="text-xs font-medium text-[#17C964] shrink-0">Following</span>
               </div>
               <p className="text-xs text-stone-400">Shane Parrish · Farnam Street</p>
               <h3 className="mt-1 text-lg font-semibold text-white">
@@ -686,29 +737,29 @@ export const SignedOutLanding: React.FC<SignedOutLandingProps> = ({
               </p>
             </div>
 
-            <div className="rounded-[26px] bg-[#1A1917] border border-stone-800/80 p-7">
+            <div className="rounded-[26px] bg-[#1A1917] border border-stone-800/80 p-5 sm:p-7">
               <div className="rounded-2xl bg-[#121211] p-4 border border-stone-800 space-y-3 mb-6">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2.5">
-                    <span className="w-7 h-7 rounded-full bg-[#F5B442] text-[#171717] text-[11px] font-semibold flex items-center justify-center">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <span className="w-7 h-7 rounded-full bg-[#F5B442] text-[#171717] text-[11px] font-semibold flex items-center justify-center shrink-0">
                       JC
                     </span>
-                    <span className="text-xs font-semibold text-white">
+                    <span className="text-xs font-semibold text-white truncate">
                       James Clear · 3-2-1 Thursday
                     </span>
                   </div>
-                  <span className="text-[11px] text-[#5B9BFF] font-medium tabular-nums">
+                  <span className="text-[11px] text-[#5B9BFF] font-medium tabular-nums shrink-0">
                     ~3 min read
                   </span>
                 </div>
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2.5">
-                    <span className="w-7 h-7 rounded-full bg-[#FF7A1A] text-white text-[11px] font-semibold flex items-center justify-center">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <span className="w-7 h-7 rounded-full bg-[#FF7A1A] text-white text-[11px] font-semibold flex items-center justify-center shrink-0">
                       CO
                     </span>
-                    <span className="text-xs font-semibold text-white">COBLY Dispatch</span>
+                    <span className="text-xs font-semibold text-white truncate">COBLY Dispatch</span>
                   </div>
-                  <span className="text-[11px] text-[#5B9BFF] font-medium tabular-nums">
+                  <span className="text-[11px] text-[#5B9BFF] font-medium tabular-nums shrink-0">
                     ~5 min read
                   </span>
                 </div>
@@ -728,7 +779,7 @@ export const SignedOutLanding: React.FC<SignedOutLandingProps> = ({
         {/* Section 6: Frequently Asked Questions */}
         <section
           id="faqs"
-          className="border-t border-stone-800 max-w-5xl mx-auto px-6 py-20 lg:py-24"
+          className="border-t border-stone-800 max-w-5xl mx-auto px-5 sm:px-6 py-14 sm:py-20 lg:py-24"
         >
           <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
             <div className="md:col-span-5">
@@ -775,9 +826,9 @@ export const SignedOutLanding: React.FC<SignedOutLandingProps> = ({
 
       {/* Editorial Split Footer with Framed Product Card & Pixel Mosaic Edge */}
       <footer className="bg-[#141412] border-t border-stone-800/90">
-        <div className="max-w-5xl mx-auto px-6 pt-16 pb-14 lg:pt-20 lg:pb-16 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <div className="max-w-5xl mx-auto px-5 sm:px-6 pt-14 pb-12 sm:pt-16 sm:pb-14 lg:pt-20 lg:pb-16 grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* Left Column: Two-tone headline, inline shortcuts, dual link columns, trust metadata */}
-          <div className="lg:col-span-7 flex flex-col justify-between">
+          <div className="md:col-span-7 flex flex-col justify-between">
             <div>
               <h2 className="text-3xl sm:text-[2.35rem] font-semibold tracking-[-0.025em] leading-[1.14] text-balance">
                 <span className="text-[#F4F3F0] block">Read every issue</span>
@@ -880,7 +931,7 @@ export const SignedOutLanding: React.FC<SignedOutLandingProps> = ({
           </div>
 
           {/* Right Column: Framed Editorial Showcase Card */}
-          <div className="lg:col-span-5 lg:justify-self-end w-full max-w-[340px]">
+          <div className="md:col-span-5 md:justify-self-end w-full max-w-[340px] mx-auto md:mx-0">
             <div className="rounded-2xl bg-[#1A1916] border border-stone-800 p-2">
               <div className="relative rounded-xl overflow-hidden aspect-[5/6] bg-[#1A2229]">
                 <FooterEditionCardArtwork />

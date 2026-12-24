@@ -46,10 +46,10 @@ export const WritersDiscoveryView: React.FC<WritersDiscoveryViewProps> = ({
   };
 
   return (
-    <div className="max-w-4xl mx-auto px-6 py-8 lg:py-12 space-y-12">
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-8 lg:py-12 space-y-10 sm:space-y-12">
       {/* Header + Add Writer Tactile Card */}
-      <section className="p-7 sm:p-9 rounded-[28px] bg-[#F7F6F3] dark:bg-[#1C1B19]">
-        <h1 className="text-3xl sm:text-4xl font-semibold tracking-[-0.025em] text-[#171717] dark:text-white">
+      <section className="p-5 sm:p-9 rounded-[28px] bg-[#F7F6F3] dark:bg-[#1C1B19]">
+        <h1 className="text-2xl sm:text-4xl font-semibold tracking-[-0.025em] text-[#171717] dark:text-white">
           Curated Writers &amp; Discovery
         </h1>
         <p className="mt-2 text-sm sm:text-base text-[#6B6A67] dark:text-stone-300 max-w-2xl leading-relaxed">
@@ -74,11 +74,11 @@ export const WritersDiscoveryView: React.FC<WritersDiscoveryViewProps> = ({
                 if (validationError) setValidationError(null);
               }}
               placeholder="e.g. Stratechery, Wait But Why, or author@domain.com"
-              className="flex-1 px-4 py-2.5 text-sm bg-white dark:bg-[#141311] border border-[#E5E3DD] dark:border-stone-700 rounded-full text-[#171717] dark:text-white placeholder:text-[#848281] focus:outline-none focus:border-[#3784F4]"
+              className="flex-1 min-w-0 px-4 py-2.5 min-h-[44px] text-sm bg-white dark:bg-[#141311] border border-[#E5E3DD] dark:border-stone-700 rounded-full text-[#171717] dark:text-white placeholder:text-[#848281] focus:outline-none focus:border-[#3784F4]"
             />
             <button
               type="submit"
-              className="folio-btn inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-medium bg-[#171717] text-white dark:bg-white dark:text-[#171717] rounded-full whitespace-nowrap shrink-0 cursor-pointer"
+              className="folio-btn w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-medium bg-[#171717] text-white dark:bg-white dark:text-[#171717] rounded-full whitespace-nowrap shrink-0 cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               <span>Follow Writer</span>
@@ -110,21 +110,21 @@ export const WritersDiscoveryView: React.FC<WritersDiscoveryViewProps> = ({
             return (
               <div
                 key={writer.id}
-                className="p-5 rounded-[22px] bg-[#F7F6F3] dark:bg-[#1C1B19] flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                className="p-4 sm:p-5 rounded-[22px] bg-[#F7F6F3] dark:bg-[#1C1B19] flex flex-col sm:flex-row sm:items-center justify-between gap-4"
               >
-                <div className="flex items-center gap-3.5">
+                <div className="flex items-center gap-3.5 min-w-0">
                   <span
                     className={`w-10 h-10 rounded-full ${badge.bgClass} ${badge.textClass} text-xs font-semibold inline-flex items-center justify-center shrink-0`}
                     aria-hidden="true"
                   >
                     {badge.initials}
                   </span>
-                  <div>
-                    <div className="flex items-center gap-2">
-                      <h3 className="text-base font-semibold text-[#171717] dark:text-white">
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                      <h3 className="text-base font-semibold text-[#171717] dark:text-white truncate">
                         {writer.name}
                       </h3>
-                      <span className="text-xs text-[#848281] tabular-nums">
+                      <span className="text-xs text-[#848281] tabular-nums shrink-0">
                         · {count} {count === 1 ? 'issue' : 'issues'}
                       </span>
                     </div>
@@ -141,7 +141,7 @@ export const WritersDiscoveryView: React.FC<WritersDiscoveryViewProps> = ({
                     type="button"
                     onClick={() => onToggleWriter(writer.id)}
                     aria-pressed={writer.enabled}
-                    className={`folio-btn px-4 py-1.5 text-xs font-medium rounded-full transition-colors cursor-pointer whitespace-nowrap ${
+                    className={`folio-btn min-h-[40px] px-4 py-1.5 text-xs font-medium rounded-full transition-colors cursor-pointer whitespace-nowrap ${
                       writer.enabled
                         ? 'bg-[#17C964] text-white'
                         : 'bg-white dark:bg-[#141311] text-[#6B6A67] dark:text-stone-300 border border-[#E5E3DD] dark:border-stone-700'
@@ -155,7 +155,7 @@ export const WritersDiscoveryView: React.FC<WritersDiscoveryViewProps> = ({
                       type="button"
                       onClick={() => onRemoveWriter(writer.id)}
                       aria-label={`Remove ${writer.name}`}
-                      className="p-2 rounded-full text-[#848281] hover:text-red-600 dark:hover:text-red-400 hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer"
+                      className="min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-full text-[#848281] hover:text-red-600 dark:hover:text-red-400 hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
@@ -191,7 +191,7 @@ export const WritersDiscoveryView: React.FC<WritersDiscoveryViewProps> = ({
               return (
                 <div
                   key={pub.key}
-                  className="p-5 rounded-[22px] bg-[#F7F6F3] dark:bg-[#1C1B19] flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                  className="p-4 sm:p-5 rounded-[22px] bg-[#F7F6F3] dark:bg-[#1C1B19] flex flex-col sm:flex-row sm:items-center justify-between gap-4"
                 >
                   <div className="min-w-0 flex items-start gap-3.5">
                     <span
@@ -200,19 +200,19 @@ export const WritersDiscoveryView: React.FC<WritersDiscoveryViewProps> = ({
                     >
                       {badge.initials}
                     </span>
-                    <div className="min-w-0">
-                      <div className="flex flex-wrap items-center gap-2 text-xs text-[#848281] mb-1">
-                        <span>{pub.senderEmail}</span>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[#848281] mb-1">
+                        <span className="truncate max-w-full">{pub.senderEmail}</span>
                         <span aria-hidden="true">·</span>
-                        <span className="tabular-nums">
+                        <span className="tabular-nums shrink-0">
                           {pub.issueCount} {pub.issueCount === 1 ? 'issue' : 'issues'}
                         </span>
                         <span aria-hidden="true">·</span>
-                        <span className="tabular-nums">
+                        <span className="tabular-nums shrink-0">
                           ~{Math.max(1, Math.round(pub.avgWordCount / 220))} min avg
                         </span>
                         <span aria-hidden="true">·</span>
-                        <span>{formatIssueDate(pub.latestDate)}</span>
+                        <span className="shrink-0">{formatIssueDate(pub.latestDate)}</span>
                       </div>
                       <h3 className="text-base font-semibold text-[#171717] dark:text-white">
                         {pub.name}
@@ -227,7 +227,7 @@ export const WritersDiscoveryView: React.FC<WritersDiscoveryViewProps> = ({
                     <button
                       type="button"
                       onClick={() => onFollowDiscovered(pub)}
-                      className="folio-btn inline-flex items-center gap-1.5 px-4 py-1.5 text-xs font-medium bg-[#171717] text-white dark:bg-white dark:text-[#171717] rounded-full cursor-pointer whitespace-nowrap"
+                      className="folio-btn min-h-[40px] inline-flex items-center gap-1.5 px-4 py-1.5 text-xs font-medium bg-[#171717] text-white dark:bg-white dark:text-[#171717] rounded-full cursor-pointer whitespace-nowrap"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       <span>Follow</span>
@@ -236,7 +236,7 @@ export const WritersDiscoveryView: React.FC<WritersDiscoveryViewProps> = ({
                       type="button"
                       onClick={() => onIgnoreDiscovered(pub)}
                       aria-label={`Hide ${pub.name}`}
-                      className="p-2 rounded-full text-[#848281] hover:text-[#171717] dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer"
+                      className="min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-full text-[#848281] hover:text-[#171717] dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer"
                       title="Ignore this sender"
                     >
                       <EyeOff className="w-4 h-4" />

@@ -122,30 +122,32 @@ export const ArticleReaderView: React.FC<ArticleReaderViewProps> = ({
           zenMode ? 'opacity-10 hover:opacity-100 focus-within:opacity-100' : 'opacity-100'
         }`}
       >
-        <div className="max-w-4xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-4">
           <button
             type="button"
             onClick={onClose}
-            className="folio-btn inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-stone-800 text-white text-sm font-medium cursor-pointer whitespace-nowrap shrink-0"
+            aria-label="Back to Queue"
+            className="folio-btn min-h-[40px] inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-1.5 rounded-full bg-stone-800 text-white text-xs sm:text-sm font-medium cursor-pointer whitespace-nowrap shrink-0"
           >
             <ArrowLeft className="w-4 h-4" />
-            <span>Back to Queue</span>
+            <span className="sm:hidden">Back</span>
+            <span className="hidden sm:inline">Back to Queue</span>
           </button>
 
-          <div className="flex items-center gap-1.5 relative">
+          <div className="flex items-center gap-1 sm:gap-1.5 relative">
             <button
               type="button"
               onClick={() => setShowTypeMenu((prev) => !prev)}
               aria-expanded={showTypeMenu}
               aria-label="Reading text size settings"
-              className="p-2.5 rounded-full hover:bg-white/10 transition-colors cursor-pointer"
+              className="min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-full hover:bg-white/10 transition-colors cursor-pointer"
               title="Text Size"
             >
               <Type className="w-4 h-4" />
             </button>
 
             {showTypeMenu && (
-              <div className="absolute right-0 top-12 w-64 p-4 rounded-2xl border shadow-xl z-50 bg-[#1C1B19] border-stone-700 text-[#EAE6DF]">
+              <div className="absolute right-0 top-12 w-64 max-w-[calc(100vw-2rem)] p-4 rounded-2xl border shadow-xl z-50 bg-[#1C1B19] border-stone-700 text-[#EAE6DF]">
                 <p className="text-xs font-medium text-stone-400 mb-2">Text Size</p>
                 <div className="grid grid-cols-3 gap-1.5">
                   {(
@@ -159,7 +161,7 @@ export const ArticleReaderView: React.FC<ArticleReaderViewProps> = ({
                       key={opt.id}
                       type="button"
                       onClick={() => onUpdatePreferences({ ...preferences, fontSize: opt.id })}
-                      className={`py-1.5 text-xs font-medium rounded-full border cursor-pointer ${
+                      className={`py-2 text-xs font-medium rounded-full border cursor-pointer ${
                         preferences.fontSize === opt.id
                           ? 'border-[#3784F4] bg-[#3784F4]/15 text-[#60A5FA]'
                           : 'border-stone-700 text-stone-300 hover:text-white'
@@ -176,8 +178,8 @@ export const ArticleReaderView: React.FC<ArticleReaderViewProps> = ({
               type="button"
               onClick={onToggleSave}
               aria-label={isSaved ? 'Remove from saved' : 'Save issue'}
-              className={`p-2.5 rounded-full transition-colors cursor-pointer ${
-                isSaved ? 'text-[#3784F4] bg-[#3784F4]/10' : 'hover:bg-black/5 dark:hover:bg-white/10'
+              className={`min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-full transition-colors cursor-pointer ${
+                isSaved ? 'text-[#3784F4] bg-[#3784F4]/10' : 'hover:bg-white/10'
               }`}
               title={isSaved ? 'Saved' : 'Save (S)'}
             >
@@ -188,7 +190,7 @@ export const ArticleReaderView: React.FC<ArticleReaderViewProps> = ({
               type="button"
               onClick={onArchiveAndNext}
               aria-label={isArchived ? 'Archived' : 'Archive issue'}
-              className="p-2.5 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer"
+              className="min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-full hover:bg-white/10 transition-colors cursor-pointer"
               title={isArchived ? 'Archived' : 'Archive & Continue'}
             >
               <Archive className="w-4 h-4" />
@@ -198,7 +200,7 @@ export const ArticleReaderView: React.FC<ArticleReaderViewProps> = ({
               type="button"
               onClick={() => setZenMode((prev) => !prev)}
               aria-label={zenMode ? 'Exit focus mode' : 'Enter focus mode'}
-              className="p-2.5 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer"
+              className="min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-full hover:bg-white/10 transition-colors cursor-pointer"
               title={zenMode ? 'Exit Focus Mode (F)' : 'Focus Mode (F)'}
             >
               {zenMode ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
@@ -208,9 +210,9 @@ export const ArticleReaderView: React.FC<ArticleReaderViewProps> = ({
       </header>
 
       {/* Main Distraction-Free Editorial Column */}
-      <main className="max-w-[68ch] mx-auto px-6 py-12 sm:py-16">
-        <header className={`pb-8 mb-10 border-b ${borderHairline}`}>
-          <div className={`flex flex-wrap items-center gap-2.5 text-xs mb-5 ${mutedText}`}>
+      <main className="max-w-[68ch] mx-auto px-4 sm:px-6 py-8 sm:py-16">
+        <header className={`pb-6 sm:pb-8 mb-8 sm:mb-10 border-b ${borderHairline}`}>
+          <div className={`flex flex-wrap items-center gap-2.5 text-xs mb-4 sm:mb-5 ${mutedText}`}>
             <span
               className={`w-7 h-7 rounded-full ${badge.bgClass} ${badge.textClass} text-[11px] font-semibold inline-flex items-center justify-center shrink-0`}
               aria-hidden="true"
@@ -230,7 +232,7 @@ export const ArticleReaderView: React.FC<ArticleReaderViewProps> = ({
             <span className="tabular-nums">{issue.readingTimeMinutes} min read</span>
           </div>
 
-          <h1 className="text-3xl sm:text-4xl lg:text-[2.65rem] font-semibold leading-[1.12] tracking-[-0.025em] text-balance">
+          <h1 className="text-2xl sm:text-4xl lg:text-[2.65rem] font-semibold leading-[1.14] sm:leading-[1.12] tracking-[-0.025em] text-balance">
             {issue.subject}
           </h1>
         </header>
@@ -261,7 +263,7 @@ export const ArticleReaderView: React.FC<ArticleReaderViewProps> = ({
                 <button
                   type="button"
                   onClick={onArchiveAndNext}
-                  className="folio-btn inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium bg-[#171717] text-white dark:bg-white dark:text-[#171717] rounded-full cursor-pointer"
+                  className="folio-btn min-h-[42px] inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium bg-[#171717] text-white dark:bg-white dark:text-[#171717] rounded-full cursor-pointer"
                 >
                   <Check className="w-4 h-4" />
                   <span>{hasNext ? 'Finish & Next Issue' : 'Finish & Archive'}</span>
@@ -274,7 +276,7 @@ export const ArticleReaderView: React.FC<ArticleReaderViewProps> = ({
                   onClick={onPrev}
                   disabled={!hasPrev}
                   aria-label="Previous issue"
-                  className={`p-2.5 rounded-full border ${borderHairline} disabled:opacity-35 hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer disabled:cursor-not-allowed`}
+                  className={`min-w-[42px] min-h-[42px] inline-flex items-center justify-center rounded-full border ${borderHairline} disabled:opacity-35 hover:bg-white/10 transition-colors cursor-pointer disabled:cursor-not-allowed`}
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
@@ -283,7 +285,7 @@ export const ArticleReaderView: React.FC<ArticleReaderViewProps> = ({
                   onClick={onNext}
                   disabled={!hasNext}
                   aria-label="Next issue"
-                  className={`p-2.5 rounded-full border ${borderHairline} disabled:opacity-35 hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer disabled:cursor-not-allowed`}
+                  className={`min-w-[42px] min-h-[42px] inline-flex items-center justify-center rounded-full border ${borderHairline} disabled:opacity-35 hover:bg-white/10 transition-colors cursor-pointer disabled:cursor-not-allowed`}
                 >
                   <ChevronRight className="w-4 h-4" />
                 </button>
