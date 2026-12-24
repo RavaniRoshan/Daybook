@@ -1,0 +1,281 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Source Serif 4", ui-serif, Georgia, Cambria, "Times New Roman", serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@keyframes folio-word-in {
+  from {
+    opacity: 0;
+    transform: translateY(42%) rotate(3deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes folio-float-slow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.folio-word-in {
+  display: inline-block;
+  animation: folio-word-in 0.7s both cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.folio-float-slow {
+  animation: folio-float-slow 5s ease-in-out infinite;
+}
+
+/* Tactile Family-inspired pill & button micro-motion */
+.folio-btn {
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 160ms ease,
+    filter 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.folio-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.folio-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/* Official Sign in with Google button harmonized with tactile pill geometry */
+.gsi-material-button {
+  -moz-user-select: none;
+  -webkit-user-select: none;
+  -ms-user-select: none;
+  -webkit-appearance: none;
+  background-color: #171717;
+  background-image: none;
+  border: 1px solid #171717;
+  border-radius: 9999px;
+  box-sizing: border-box;
+  color: #ffffff;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 500;
+  height: 48px;
+  letter-spacing: -0.01em;
+  outline: none;
+  overflow: hidden;
+  padding: 0 22px;
+  position: relative;
+  text-align: center;
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 160ms ease,
+    box-shadow 160ms ease;
+  vertical-align: middle;
+  white-space: nowrap;
+  width: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dark .gsi-material-button {
+  background-color: #ffffff;
+  border-color: #ffffff;
+  color: #171717;
+}
+
+.gsi-material-button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(23, 23, 23, 0.14);
+}
+
+.gsi-material-button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.gsi-material-button:focus-visible {
+  outline: 2px solid #3784f4;
+  outline-offset: 3px;
+}
+
+.gsi-material-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.gsi-material-button-content-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+}
+
+.gsi-material-button-icon {
+  height: 20px;
+  width: 20px;
+  min-width: 20px;
+  background: #ffffff;
+  border-radius: 9999px;
+  padding: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Distraction-free prose styling inside the newsletter reader */
+.folio-prose {
+  font-family: var(--font-serif);
+  line-height: 1.78;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+.folio-prose p {
+  margin-top: 1.35em;
+  margin-bottom: 1.35em;
+}
+
+.folio-prose > p:first-of-type::first-letter {
+  font-family: var(--font-serif);
+  font-size: 3.1em;
+  font-weight: 600;
+  float: left;
+  line-height: 0.85;
+  margin-right: 0.14em;
+  margin-top: 0.06em;
+}
+
+.folio-prose h1,
+.folio-prose h2,
+.folio-prose h3,
+.folio-prose h4 {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  margin-top: 2em;
+  margin-bottom: 0.7em;
+  text-wrap: balance;
+}
+
+.folio-prose h1 {
+  font-size: 1.6em;
+}
+
+.folio-prose h2 {
+  font-size: 1.32em;
+}
+
+.folio-prose h3 {
+  font-size: 1.12em;
+}
+
+.folio-prose a {
+  color: #3784f4;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  transition: opacity 150ms ease;
+}
+
+.folio-prose a:hover {
+  opacity: 0.75;
+}
+
+.folio-prose blockquote {
+  margin: 1.8em 0;
+  padding: 1.1em 0;
+  border-top: 1px solid rgba(132, 130, 129, 0.22);
+  border-bottom: 1px solid rgba(132, 130, 129, 0.22);
+  font-style: italic;
+  font-size: 1.1em;
+  line-height: 1.65;
+}
+
+.folio-prose ul,
+.folio-prose ol {
+  margin-top: 1.25em;
+  margin-bottom: 1.25em;
+  padding-left: 1.5em;
+}
+
+.folio-prose ul {
+  list-style-type: disc;
+}
+
+.folio-prose ol {
+  list-style-type: decimal;
+}
+
+.folio-prose li {
+  margin-top: 0.45em;
+  margin-bottom: 0.45em;
+}
+
+.folio-prose hr {
+  border: 0;
+  border-top: 1px solid rgba(132, 130, 129, 0.22);
+  margin: 2.2em auto;
+  width: 32%;
+}
+
+.folio-prose img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1.8em auto;
+  border-radius: 14px;
+}
+
+.folio-prose figure {
+  margin: 2em 0;
+}
+
+.folio-prose figcaption {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  opacity: 0.7;
+  margin-top: 0.6em;
+  text-align: center;
+}
+
+.folio-prose pre,
+.folio-prose code {
+  font-size: 0.88em;
+  border-radius: 6px;
+}
+
+.folio-prose pre {
+  padding: 1em 1.25em;
+  overflow-x: auto;
+  background: rgba(132, 130, 129, 0.08);
+  margin: 1.5em 0;
+}

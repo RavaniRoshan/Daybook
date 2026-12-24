@@ -1,0 +1,6 @@
+{
+  "name": "Folio",
+  "description": "A calm, distraction-free newsletter reader connected to Gmail.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
