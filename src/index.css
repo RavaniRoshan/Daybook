@@ -10,6 +10,7 @@
   html {
     font-family: var(--font-sans);
     scroll-behavior: smooth;
+    color-scheme: dark;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -78,12 +79,12 @@
   -webkit-user-select: none;
   -ms-user-select: none;
   -webkit-appearance: none;
-  background-color: #171717;
+  background-color: #f4f3f0;
   background-image: none;
-  border: 1px solid #171717;
+  border: 1px solid #f4f3f0;
   border-radius: 9999px;
   box-sizing: border-box;
-  color: #ffffff;
+  color: #171717;
   cursor: pointer;
   font-family: var(--font-sans);
   font-size: 15px;
@@ -106,15 +107,11 @@
   justify-content: center;
 }
 
-.dark .gsi-material-button {
+.gsi-material-button:hover:not(:disabled) {
   background-color: #ffffff;
   border-color: #ffffff;
-  color: #171717;
-}
-
-.gsi-material-button:hover:not(:disabled) {
   transform: translateY(-1px);
-  box-shadow: 0 8px 20px rgba(23, 23, 23, 0.14);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
 }
 
 .gsi-material-button:active:not(:disabled) {
@@ -199,7 +196,7 @@
 }
 
 .folio-prose a {
-  color: #3784f4;
+  color: #60a5fa;
   text-decoration: underline;
   text-underline-offset: 3px;
   text-decoration-thickness: 1px;

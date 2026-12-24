@@ -14,7 +14,6 @@ import type {
   NewsletterIssue,
   ReadingFontSize,
   ReadingPreferences,
-  ReadingSurface,
 } from '../types/newsletter';
 import { getWriterBadge } from '../utils/writerAvatar';
 
@@ -33,11 +32,7 @@ interface ArticleReaderViewProps {
   onUpdatePreferences: (next: ReadingPreferences) => void;
 }
 
-const SURFACE_CLASSES: Record<ReadingSurface, string> = {
-  paper: 'bg-white text-[#171717]',
-  sepia: 'bg-[#F8F5EE] text-[#2C241B]',
-  night: 'bg-[#121211] text-[#EAE6DF]',
-};
+const DARK_SURFACE_CLASS = 'bg-[#121211] text-[#EAE6DF]';
 
 const FONT_SIZE_CLASSES: Record<ReadingFontSize, string> = {
   sm: 'text-[17px]',
@@ -107,13 +102,12 @@ export const ArticleReaderView: React.FC<ArticleReaderViewProps> = ({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [showTypeMenu, zenMode, hasPrev, hasNext, onClose, onToggleSave, onPrev, onNext]);
 
-  const isNight = preferences.surface === 'night';
-  const mutedText = isNight ? 'text-stone-400' : 'text-[#6B6A67]';
-  const borderHairline = isNight ? 'border-stone-800' : 'border-[#EFEEEB]';
+  const mutedText = 'text-stone-400';
+  const borderHairline = 'border-stone-800';
   const badge = getWriterBadge(issue.writerName);
 
   return (
-    <div className={`min-h-screen transition-colors duration-200 ${SURFACE_CLASSES[preferences.surface]}`}>
+    <div className={`min-h-screen transition-colors duration-200 ${DARK_SURFACE_CLASS}`}>
       {/* Top Scroll Depth Hairline */}
       <div className="fixed top-0 left-0 right-0 h-[3px] z-50 bg-transparent pointer-events-none">
         <div
@@ -124,15 +118,15 @@ export const ArticleReaderView: React.FC<ArticleReaderViewProps> = ({
 
       {/* Minimal Top Utility Bar */}
       <header
-        className={`sticky top-0 z-40 border-b ${borderHairline} backdrop-blur-md transition-opacity duration-200 ${
-          isNight ? 'bg-[#121211]/90' : preferences.surface === 'sepia' ? 'bg-[#F8F5EE]/90' : 'bg-white/90'
-        } ${zenMode ? 'opacity-10 hover:opacity-100 focus-within:opacity-100' : 'opacity-100'}`}
+        className={`sticky top-0 z-40 border-b ${borderHairline} backdrop-blur-md transition-opacity duration-200 bg-[#121211]/90 ${
+          zenMode ? 'opacity-10 hover:opacity-100 focus-within:opacity-100' : 'opacity-100'
+        }`}
       >
         <div className="max-w-4xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
           <button
             type="button"
             onClick={onClose}
-            className="folio-btn inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F6F4F0] dark:bg-stone-800 text-[#171717] dark:text-white text-sm font-medium cursor-pointer whitespace-nowrap shrink-0"
+            className="folio-btn inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-stone-800 text-white text-sm font-medium cursor-pointer whitespace-nowrap shrink-0"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Back to Queue</span>
@@ -143,40 +137,16 @@ export const ArticleReaderView: React.FC<ArticleReaderViewProps> = ({
               type="button"
               onClick={() => setShowTypeMenu((prev) => !prev)}
               aria-expanded={showTypeMenu}
-              aria-label="Reading typography and surface settings"
-              className="p-2.5 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer"
-              title="Typography & Paper"
+              aria-label="Reading text size settings"
+              className="p-2.5 rounded-full hover:bg-white/10 transition-colors cursor-pointer"
+              title="Text Size"
             >
               <Type className="w-4 h-4" />
             </button>
 
             {showTypeMenu && (
-              <div
-                className={`absolute right-0 top-12 w-64 p-4 rounded-2xl border shadow-xl z-50 ${
-                  isNight
-                    ? 'bg-[#1C1B19] border-stone-700 text-[#EAE6DF]'
-                    : 'bg-white border-[#E5E3DD] text-[#171717]'
-                }`}
-              >
-                <p className="text-xs font-medium opacity-70 mb-2">Reading Surface</p>
-                <div className="grid grid-cols-3 gap-1.5 mb-4">
-                  {(['paper', 'sepia', 'night'] as ReadingSurface[]).map((surface) => (
-                    <button
-                      key={surface}
-                      type="button"
-                      onClick={() => onUpdatePreferences({ ...preferences, surface })}
-                      className={`py-1.5 text-xs font-medium rounded-full border capitalize cursor-pointer ${
-                        preferences.surface === surface
-                          ? 'border-[#3784F4] bg-[#3784F4]/10 text-[#3784F4]'
-                          : 'border-stone-400/30 opacity-80 hover:opacity-100'
-                      }`}
-                    >
-                      {surface}
-                    </button>
-                  ))}
-                </div>
-
-                <p className="text-xs font-medium opacity-70 mb-2">Text Size</p>
+              <div className="absolute right-0 top-12 w-64 p-4 rounded-2xl border shadow-xl z-50 bg-[#1C1B19] border-stone-700 text-[#EAE6DF]">
+                <p className="text-xs font-medium text-stone-400 mb-2">Text Size</p>
                 <div className="grid grid-cols-3 gap-1.5">
                   {(
                     [
@@ -191,8 +161,8 @@ export const ArticleReaderView: React.FC<ArticleReaderViewProps> = ({
                       onClick={() => onUpdatePreferences({ ...preferences, fontSize: opt.id })}
                       className={`py-1.5 text-xs font-medium rounded-full border cursor-pointer ${
                         preferences.fontSize === opt.id
-                          ? 'border-[#3784F4] bg-[#3784F4]/10 text-[#3784F4]'
-                          : 'border-stone-400/30 opacity-80 hover:opacity-100'
+                          ? 'border-[#3784F4] bg-[#3784F4]/15 text-[#60A5FA]'
+                          : 'border-stone-700 text-stone-300 hover:text-white'
                       }`}
                     >
                       {opt.label}

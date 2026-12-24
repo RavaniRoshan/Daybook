@@ -209,3 +209,8 @@ export function formatIssueDate(timestampMs: number, nowMs: number = Date.now())
     ...(sameYear ? {} : { year: 'numeric' }),
   });
 }
+
+export function formatEstimatedReadingTime(minutes: number): string {
+  const safeMinutes = Number.isFinite(minutes) ? Math.max(1, Math.round(minutes)) : 1;
+  return `~${safeMinutes} min read`;
+}

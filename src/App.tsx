@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { User } from 'firebase/auth';
-import { Moon, RefreshCw, Sun } from 'lucide-react';
+import { RefreshCw } from 'lucide-react';
 import { ArticleReaderView } from './components/ArticleReaderView';
 import { DaybookLogoMark } from './components/DaybookArtwork';
 import { ReadingQueueView } from './components/ReadingQueueView';
@@ -64,12 +64,7 @@ export default function App() {
   const [activeIssueId, setActiveIssueId] = useState<string | null>(null);
 
   useEffect(() => {
-    const root = document.documentElement;
-    if (preferences.appDarkMode) {
-      root.classList.add('dark');
-    } else {
-      root.classList.remove('dark');
-    }
+    document.documentElement.classList.add('dark');
     savePreferences(preferences);
   }, [preferences]);
 
@@ -521,32 +516,8 @@ export default function App() {
           <div className="flex items-center gap-5 shrink-0">
             <button
               type="button"
-              onClick={() =>
-                setPreferences((prev) => ({
-                  ...prev,
-                  appDarkMode: !prev.appDarkMode,
-                  surface: !prev.appDarkMode ? 'night' : 'paper',
-                }))
-              }
-              className="inline-flex items-center gap-1.5 hover:text-[#171717] dark:hover:text-white transition-colors cursor-pointer"
-            >
-              {preferences.appDarkMode ? (
-                <>
-                  <Sun className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>Daylight</span>
-                </>
-              ) : (
-                <>
-                  <Moon className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>Night</span>
-                </>
-              )}
-            </button>
-
-            <button
-              type="button"
               onClick={handleSignOut}
-              className="hover:text-[#171717] dark:hover:text-white hover:underline underline-offset-4 transition-colors cursor-pointer"
+              className="hover:text-white hover:underline underline-offset-4 transition-colors cursor-pointer"
             >
               Sign out
             </button>

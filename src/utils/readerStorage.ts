@@ -11,8 +11,8 @@ const STORAGE_KEYS = {
 
 const DEFAULT_PREFS: ReadingPreferences = {
   fontSize: 'md',
-  surface: 'paper',
-  appDarkMode: false,
+  surface: 'night',
+  appDarkMode: true,
 };
 
 function safeParse<T>(raw: string | null, fallback: T): T {
@@ -60,8 +60,8 @@ export function loadPreferences(): ReadingPreferences {
   );
   return {
     fontSize: parsed.fontSize || DEFAULT_PREFS.fontSize,
-    surface: parsed.surface || DEFAULT_PREFS.surface,
-    appDarkMode: Boolean(parsed.appDarkMode),
+    surface: 'night',
+    appDarkMode: true,
   };
 }
 

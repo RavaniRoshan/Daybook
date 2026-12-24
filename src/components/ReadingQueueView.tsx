@@ -1,6 +1,7 @@
 import React, { useMemo } from 'react';
-import { Archive, Bookmark, BookOpen, Check, RefreshCw, Search } from 'lucide-react';
+import { Archive, Bookmark, BookOpen, Check, Clock, RefreshCw, Search } from 'lucide-react';
 import type { NewsletterIssue, QueueFilter, WriterProfile } from '../types/newsletter';
+import { formatEstimatedReadingTime } from '../utils/htmlCleaner';
 import { getWriterBadge } from '../utils/writerAvatar';
 
 interface ReadingQueueViewProps {
@@ -91,6 +92,15 @@ export const ReadingQueueView: React.FC<ReadingQueueViewProps> = ({
   const leadIssue = activeFilter === 'queue' && !searchQuery.trim() ? filteredIssues[0] : null;
   const listIssues = leadIssue ? filteredIssues.slice(1) : filteredIssues;
 
+  const totalEstimatedMinutes = useMemo(
+    () =>
+      filteredIssues.reduce(
+        (sum, issue) => sum + Math.max(1, Math.round(issue.readingTimeMinutes || 1)),
+        0
+      ),
+    [filteredIssues]
+  );
+
   const sectionHeading =
     activeFilter === 'queue'
       ? 'Reading Queue'
@@ -111,6 +121,12 @@ export const ReadingQueueView: React.FC<ReadingQueueViewProps> = ({
           <p className="mt-1.5 text-sm text-[#6B6A67] dark:text-stone-400">
             <span className="tabular-nums">{filteredIssues.length}</span>{' '}
             {filteredIssues.length === 1 ? 'readable issue' : 'readable issues'}
+            {totalEstimatedMinutes > 0 && (
+              <>
+                <span aria-hidden="true"> · </span>
+                <span className="tabular-nums">~{totalEstimatedMinutes} min total</span>
+              </>
+            )}
             {discoveredCount > 0 && (
               <>
                 <span aria-hidden="true"> · </span>
@@ -317,29 +333,45 @@ export const ReadingQueueView: React.FC<ReadingQueueViewProps> = ({
         <article className="mt-8 p-7 sm:p-10 rounded-[28px] bg-[#F7F6F3] dark:bg-[#1C1B19]">
           {(() => {
             const badge = getWriterBadge(leadIssue.writerName);
+            const readingLabel = formatEstimatedReadingTime(leadIssue.readingTimeMinutes);
             return (
-              <div className="flex flex-wrap items-center gap-3 mb-5">
-                <span
-                  className={`w-8 h-8 rounded-full ${badge.bgClass} ${badge.textClass} text-xs font-semibold inline-flex items-center justify-center shrink-0`}
-                  aria-hidden="true"
-                >
-                  {badge.initials}
-                </span>
-                <div className="flex flex-wrap items-center gap-2 text-xs text-[#6B6A67] dark:text-stone-400">
-                  <span className="font-semibold text-[#171717] dark:text-white">
-                    {leadIssue.writerName}
+              <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
+                <div className="flex flex-wrap items-center gap-3">
+                  <span
+                    className={`w-8 h-8 rounded-full ${badge.bgClass} ${badge.textClass} text-xs font-semibold inline-flex items-center justify-center shrink-0`}
+                    aria-hidden="true"
+                  >
+                    {badge.initials}
                   </span>
-                  <span aria-hidden="true">·</span>
-                  <span className="tabular-nums">{leadIssue.readingTimeMinutes} min read</span>
-                  <span aria-hidden="true">·</span>
-                  <span>{leadIssue.publishedLabel}</span>
-                  {readIds.has(leadIssue.id) && (
-                    <>
-                      <span aria-hidden="true">·</span>
-                      <span>Read</span>
-                    </>
-                  )}
+                  <div className="flex flex-wrap items-center gap-2 text-xs text-[#6B6A67] dark:text-stone-400">
+                    <span className="font-semibold text-[#171717] dark:text-white">
+                      {leadIssue.writerName}
+                    </span>
+                    <span aria-hidden="true">·</span>
+                    <span>{leadIssue.publishedLabel}</span>
+                    {readIds.has(leadIssue.id) && (
+                      <>
+                        <span aria-hidden="true">·</span>
+                        <span>Read</span>
+                      </>
+                    )}
+                  </div>
                 </div>
+
+                <span
+                  className="inline-flex items-center gap-1.5 text-xs font-medium text-[#6B6A67] dark:text-stone-300 tabular-nums shrink-0"
+                  title={
+                    leadIssue.wordCount > 0
+                      ? `${leadIssue.wordCount.toLocaleString()} words · Estimated reading time`
+                      : 'Estimated reading time'
+                  }
+                  aria-label={`Estimated reading time: ${leadIssue.readingTimeMinutes} ${
+                    leadIssue.readingTimeMinutes === 1 ? 'minute' : 'minutes'
+                  }`}
+                >
+                  <Clock className="w-3.5 h-3.5 text-[#848281]" aria-hidden="true" />
+                  <span>{readingLabel}</span>
+                </span>
               </div>
             );
           })()}
@@ -424,8 +456,6 @@ export const ReadingQueueView: React.FC<ReadingQueueViewProps> = ({
                         {issue.writerName}
                       </span>
                       <span aria-hidden="true">·</span>
-                      <span className="tabular-nums">{issue.readingTimeMinutes} min read</span>
-                      <span aria-hidden="true">·</span>
                       <span>{issue.publishedLabel}</span>
                       {isRead && (
                         <>
@@ -459,42 +489,59 @@ export const ReadingQueueView: React.FC<ReadingQueueViewProps> = ({
                     </p>
                   </div>
 
-                  {/* Quiet rounded row controls */}
-                  <div className="flex items-center gap-1.5 shrink-0 sm:pt-6">
-                    <button
-                      type="button"
-                      onClick={() => onToggleSave(issue.id)}
-                      aria-label={
-                        isSaved
-                          ? `Remove '${issue.subject}' from saved`
-                          : `Save '${issue.subject}'`
+                  {/* Estimated reading time + quiet rounded row controls */}
+                  <div className="flex items-center justify-between sm:justify-end gap-3 shrink-0 sm:pt-1">
+                    <span
+                      className="inline-flex items-center gap-1.5 text-xs font-medium text-[#6B6A67] dark:text-stone-300 tabular-nums whitespace-nowrap"
+                      title={
+                        issue.wordCount > 0
+                          ? `${issue.wordCount.toLocaleString()} words · Estimated reading time`
+                          : 'Estimated reading time'
                       }
-                      className={`p-2.5 rounded-full transition-colors cursor-pointer ${
-                        isSaved
-                          ? 'text-[#3784F4] bg-[#3784F4]/10'
-                          : 'text-[#848281] hover:text-[#171717] dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10'
+                      aria-label={`Estimated reading time: ${issue.readingTimeMinutes} ${
+                        issue.readingTimeMinutes === 1 ? 'minute' : 'minutes'
                       }`}
-                      title={isSaved ? 'Saved' : 'Save for later'}
                     >
-                      <Bookmark
-                        className="w-4 h-4"
-                        fill={isSaved ? 'currentColor' : 'none'}
-                      />
-                    </button>
+                      <Clock className="w-3.5 h-3.5 text-[#848281]" aria-hidden="true" />
+                      <span>{formatEstimatedReadingTime(issue.readingTimeMinutes)}</span>
+                    </span>
 
-                    <button
-                      type="button"
-                      onClick={() => onToggleArchive(issue.id)}
-                      aria-label={
-                        isArchived
-                          ? `Restore '${issue.subject}' to queue`
-                          : `Archive '${issue.subject}'`
-                      }
-                      className="p-2.5 rounded-full text-[#848281] hover:text-[#171717] dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer"
-                      title={isArchived ? 'Move back to queue' : 'Archive from queue'}
-                    >
-                      <Archive className="w-4 h-4" />
-                    </button>
+                    <div className="flex items-center gap-1">
+                      <button
+                        type="button"
+                        onClick={() => onToggleSave(issue.id)}
+                        aria-label={
+                          isSaved
+                            ? `Remove '${issue.subject}' from saved`
+                            : `Save '${issue.subject}'`
+                        }
+                        className={`p-2.5 rounded-full transition-colors cursor-pointer ${
+                          isSaved
+                            ? 'text-[#3784F4] bg-[#3784F4]/10'
+                            : 'text-[#848281] hover:text-[#171717] dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10'
+                        }`}
+                        title={isSaved ? 'Saved' : 'Save for later'}
+                      >
+                        <Bookmark
+                          className="w-4 h-4"
+                          fill={isSaved ? 'currentColor' : 'none'}
+                        />
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => onToggleArchive(issue.id)}
+                        aria-label={
+                          isArchived
+                            ? `Restore '${issue.subject}' to queue`
+                            : `Archive '${issue.subject}'`
+                        }
+                        className="p-2.5 rounded-full text-[#848281] hover:text-[#171717] dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer"
+                        title={isArchived ? 'Move back to queue' : 'Archive from queue'}
+                      >
+                        <Archive className="w-4 h-4" />
+                      </button>
+                    </div>
                   </div>
                 </div>
               </article>

@@ -6,6 +6,7 @@ import {
   stripEmailClutter,
   stripHtmlToText,
   computeReadingStats,
+  formatEstimatedReadingTime,
   formatIssueDate,
 } from './htmlCleaner';
 
@@ -82,4 +83,11 @@ test('formatIssueDate returns calm human labels', () => {
   assert.equal(formatIssueDate(new Date('2026-12-24T08:00:00Z').getTime(), now), 'Today');
   assert.equal(formatIssueDate(new Date('2026-12-23T08:00:00Z').getTime(), now), 'Yesterday');
   assert.equal(formatIssueDate(new Date('2026-12-10T08:00:00Z').getTime(), now), 'Dec 10');
+});
+
+test('formatEstimatedReadingTime formats valid and edge-case durations calmly', () => {
+  assert.equal(formatEstimatedReadingTime(6), '~6 min read');
+  assert.equal(formatEstimatedReadingTime(0), '~1 min read');
+  assert.equal(formatEstimatedReadingTime(NaN), '~1 min read');
+  assert.equal(formatEstimatedReadingTime(4.6), '~5 min read');
 });
