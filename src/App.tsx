@@ -23,6 +23,7 @@ import type {
   ReadingPreferences,
   WriterProfile,
 } from './types/newsletter';
+import { formatAuthError } from './utils/authError';
 import {
   createCustomWriter,
   groupDiscoveredPublications,
@@ -139,11 +140,7 @@ export default function App() {
         setNeedsAuth(false);
       }
     } catch (err) {
-      const message =
-        err instanceof Error && err.message.includes('popup')
-          ? 'Sign-in pop-up was blocked or closed. Please allow pop-ups and try again.'
-          : 'Sign-in was cancelled or could not complete. Please try again.';
-      setAuthNotice(message);
+      setAuthNotice(formatAuthError(err));
     } finally {
       setIsLoggingIn(false);
     }
